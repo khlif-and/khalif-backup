@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: khalif_db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}      # <--- Ambil dari .env
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD} # <--- Ambil dari .env
+      POSTGRES_DB: ${POSTGRES_DB}          # <--- Ambil dari .env
+    ports:
+      - "${DB_PORT_HOST}:5432"             # <--- Ambil dari .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - khalif_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: khalif_redis
+    restart: no
+    ports:
+      - "${REDIS_PORT_HOST}:6379"          # <--- Ambil dari .env
+    volumes:
+      - redis_data:/data
+    networks:
+      - khalif_net
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  khalif_net:
+    name: khalif_network
+    driver: bridge
